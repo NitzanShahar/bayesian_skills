@@ -6,6 +6,17 @@ allowed-tools: Read Write Bash
 argument-hint: [description of posterior or variable name]
 ---
 
+## Before Using This Skill: Mandatory Reading
+
+1. **Read SKILL.md** to confirm this is the right plot type
+2. **Read ASSUMPTIONS.md** to verify your calling context (output_dir, libraries, data in scope)
+3. **Read CONFIG.md** for canvas defaults (width = 10, height = 8, theme_minimal(base_size = 13))
+4. **Read EXPORT_STANDARD.md** for dual-format export rules (PDF + PNG, dpi = 300)
+5. **Read COLOR_STANDARD.md** if color is requested (see section "Structural Rule: When Color is Required")
+6. **See example.R** in this folder for a complete, runnable single posterior example
+
+---
+
 ## Posterior Distribution Plotting Rules
 
 Always use **ggdist** (e.g. `stat_halfeye`, `stat_slab`) combined with **ggplot2**.
@@ -185,7 +196,7 @@ The slab fill **must never vary** by CI width. The alpha/opacity trick (`aes(alp
 
 ### Color Dependency
 
-When the user requests color (single distribution) or whenever multiple distributions are plotted, defer to the **color skill** for palette and color choices.
+When the user requests color (single distribution) or whenever multiple distributions are plotted, refer to **COLOR_STANDARD.md** for palette and color choices. See the section "Structural Rule: When Color is Required" to determine if color is mandatory (it is for multiple posteriors).
 
 ---
 

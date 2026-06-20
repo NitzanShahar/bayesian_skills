@@ -1,14 +1,25 @@
 ---
 name: plot-scatter
-description: Create or review scatter plots in R using ggplot2. Use whenever the user asks for a scatter plot, correlation plot, x-y plot, observed-vs-predicted plot, parameter recovery scatter, or any point plot comparing two numeric variables. Always apply the plot-colors skill for color choices.
+description: Create or review scatter plots in R using ggplot2. Use whenever the user asks for a scatter plot, correlation plot, x-y plot, observed-vs-predicted plot, parameter recovery scatter, or any point plot comparing two numeric variables. Always apply COLOR_STANDARD.md for color choices.
 user-invocable: true
 allowed-tools: Read Write Bash
 argument-hint: [x variable, y variable, and data frame]
 ---
 
+## Before Using This Skill: Mandatory Reading
+
+1. **Read SKILL.md** to confirm this is the right plot type
+2. **Read ASSUMPTIONS.md** to verify your calling context (output_dir, libraries, data in scope)
+3. **Read CONFIG.md** for canvas defaults (width = 10, height = 8, theme_minimal(base_size = 13))
+4. **Read EXPORT_STANDARD.md** for dual-format export rules (PDF + PNG, dpi = 300)
+5. **Read COLOR_STANDARD.md** for color choices (scatter plots require colors per the structural rule)
+6. **See example.R** in this folder for a complete, runnable scatter plot example
+
+---
+
 ## Purpose
 
-Use this skill whenever creating or reviewing a scatter plot in R. Scatter plots must be made with **ggplot2**, and any color choices must follow the **plot-colors** skill so the plot remains colorblind-safe and avoids strong pure hues.
+Use this skill whenever creating or reviewing a scatter plot in R. Scatter plots must be made with **ggplot2**, and any color choices must follow **COLOR_STANDARD.md** so the plot remains colorblind-safe and avoids strong pure hues.
 
 ## Required Data Check
 
@@ -40,7 +51,7 @@ Use a clean ggplot2 theme such as `theme_minimal(base_size = 13)`. Remove unnece
 
 ## Color Dependency
 
-When points, groups, or lines use color, apply the **plot-colors** skill. Prefer colorblind-safe palettes such as Okabe-Ito, Paul Tol, or viridis depending on whether the color mapping is categorical or continuous.
+Scatter plots **always** require color (see COLOR_STANDARD.md for the structural rule). Apply **COLOR_STANDARD.md** for palette and color choices. Prefer colorblind-safe palettes such as Okabe-Ito, Paul Tol, or viridis depending on whether the color mapping is categorical or continuous.
 
 ## R Template
 

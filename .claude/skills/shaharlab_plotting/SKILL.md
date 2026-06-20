@@ -1,167 +1,122 @@
-# shaharlab_plotting Skill
+# shaharlab_plotting Skill: Routing & Decisions
 
-## ⚠️ MANDATORY USAGE: `/plot-posterior` for ALL Posterior Visualizations
+This file answers: "Which reference should I read for this plot request?"
 
-**This skill is REQUIRED for all posterior distribution plots.** Do not write raw ggplot code for posteriors. All parameter summary visualizations, credible interval plots, and MCMC posterior draws must use this skill.
-
-## When to Invoke
-
-Use this skill when the user requests help with:
-- Creating publication-quality plots from Bayesian models
-- **Visualizing posterior distributions and parameter estimates** ← MANDATORY, never use raw ggplot
-- Making convergence diagnostic plots (trace plots, Rhat)
-- Plotting behavioral data (choice proportions, reaction times, etc.)
-- Creating effect plots (interactions, main effects, predictions)
-- Visualizing parameter recovery validation
-- Making plots of individual differences (random effects)
-- Customizing plots with Shahar Lab styling preferences
-- Comparing multiple models visually
-
-**Triggers:** "make a plot", "plot posterior", "visualize", "create figure", "diagnostic plots", "effect plot", "behavioral plot"
-
-**MANDATORY TRIGGER:** Any request for posterior distribution plots, parameter summaries, or credible interval visualizations → MUST use `/plot-posterior`
-
-## Skill Overview
-
-This skill provides reusable plotting patterns and examples for common visualization tasks in Shahar Lab research. Each plot type has its own folder with:
-
-- **instructions.md** — Detailed guide on how to create the plot type
-- **example_*.R** — Runnable examples demonstrating the approach
-
-## Available Plot Types
-
-### 1. posterior_distributions/
-Visualizing posterior samples from Bayesian regression models (brms).
-
-**Use for:**
-- Showing parameter estimates with credible intervals
-- Comparing posterior distributions across groups
-- Publication-quality posterior visualizations
-
-**Key plots:** Area plots, violin plots, density ridges
+**Reading order matters. Follow this flow.**
 
 ---
 
-### 2. convergence_diagnostics/
-MCMC convergence checks and diagnostics visualization.
+## STEP 1: Identify the Plot Type
 
-**Use for:**
-- Verifying models converged properly
-- Documenting chain mixing (trace plots)
-- Rhat diagnostics, effective sample size
+What did the user ask for?
 
-**Key plots:** Trace plots, Rhat summaries, autocorrelation
+Refer to `references/PLOT_TYPES.md` for the decision tree, or use these keywords:
 
----
-
-### 3. effect_plots/
-Main effects and interactions from models.
-
-**Use for:**
-- Showing predicted effects with uncertainty bands
-- Plotting interactions between predictors
-- Conditional predictions for publication
-
-**Key plots:** Line plots with ribbons, faceted interactions, prediction intervals
+| Request | Plot Type | Read Next |
+|---------|-----------|-----------|
+| "Plot the posterior" / "Show credible intervals" / "Effect estimate" | posterior | `references/plot-posterior/instructions.md` |
+| "Scatter plot" / "x vs y" / "parameter recovery" | scatter | `references/plot-scatter/instructions.md` |
+| Multiple plots assembled together | multi-panel | `references/EXPORT_STANDARD.md` + `references/PANEL_TAGGING_STANDARD.md` |
+| "Use colors" / "colorblind palette" | color rules | `references/COLOR_STANDARD.md` |
 
 ---
 
-### 4. behavioral_data/
-Descriptive plots of behavioral measures.
+## STEP 2: Verify the Calling Environment
 
-**Use for:**
-- Showing raw choice proportions and reaction times
-- Plotting trial-by-trial data
-- Group comparisons of behavior
+Before writing ANY code:
 
-**Key plots:** Bar plots, violin/box plots, scatter plots, time series
+**Read:** `ASSUMPTIONS.md`
 
----
+Verify:
+- ✓ `output_dir` is defined in parent scope?
+- ✓ `artifacts_dir` and `code_dir` are defined?
+- ✓ Required libraries loaded (`ggplot2`, `ggdist`, `patchwork`, `tidyverse`)?
+- ✓ Data or draws are in scope and ready to plot?
 
-### 5. parameter_recovery/
-Validation plots for parameter recovery studies.
-
-**Use for:**
-- Scatter plots of true vs. recovered parameters
-- Recovery accuracy metrics
-- Bias and noise assessment
-
-**Key plots:** Scatter with diagonal, violin plots of recovery error, 2D density plots
+If any box is unchecked, ask the user to fix their calling context (see ASSUMPTIONS.md for details).
 
 ---
 
-### 6. individual_differences/
-Visualizing random effects and subject-level variation.
+## STEP 3: Read Plot-Type Specific Rules
 
-**Use for:**
-- Plotting individual intercepts and slopes
-- Comparing subjects on estimated parameters
-- Showing heterogeneity across subjects/groups
+### If posterior:
+**Read:** `references/plot-posterior/instructions.md`
+- Understand layout (wide, short, clean)
+- Understand axes (x = parameter, no y-axis)
+- Understand slab + interval separation
+- Understand theme (no gridlines, minimal)
+- Use the example in `references/plot-posterior/example.R` as your template
 
-**Key plots:** Forest plots, rank plots, scatter of random effects
-
----
-
-### 7. model_comparison/
-Comparing multiple models and their outputs.
-
-**Use for:**
-- Showing LOO/WAIC model comparison
-- Posterior predictive checks
-- Comparing fits across models
-
-**Key plots:** Model weight plots, PPC plots, prediction accuracy
+### If scatter:
+**Read:** `references/plot-scatter/instructions.md`
+- Understand equal axes requirement (coord_equal)
+- Understand shared limits (both x and y from same range)
+- Understand required layers (points + trend line + diagonal reference + Pearson r annotation)
+- Understand theme
+- Use the example in `references/plot-scatter/example.R` as your template
 
 ---
 
-## How to Use
+## STEP 4: Read Structural Rules (Apply to ALL Plots)
 
-1. Identify which plot type matches your need (see list above)
-2. Read the **instructions.md** in that folder
-3. Review the **example_*.R** files for runnable code
-4. Adapt examples to your data and styling preferences
-5. Save plots to `analysis/YOUR_ANALYSIS/output/` using path variables from `main.R`
+**Read (in parallel):**
+- `CONFIG.md` — export defaults (width, height, dpi, format)
+- `references/PANEL_TAGGING_STANDARD.md` — if your figure has 2+ panels
+- `references/COLOR_STANDARD.md` — if your plot uses color
 
-## Recommended Styling
+---
 
-All examples follow Shahar Lab plotting conventions:
-- Use `bayesplot` and `ggplot2` as primary tools
-- Consistent color palettes
-- Publication-ready resolution and sizing
-- Clear labels and legends
-- Readable fonts at typical print sizes
+## STEP 5: Write Your Code
 
-## Common Libraries
+Use the plot-type example as your template. Apply color rules if needed. Prepare for dual export (PDF + PNG).
 
-All examples use these libraries (install if needed):
+---
 
-```r
-library(tidyverse)      # Data manipulation and ggplot2
-library(brms)           # Bayesian models
-library(bayesplot)      # Posterior visualization
-library(tidybayes)      # Tidy extraction of posteriors
-library(ggdist)         # Distribution visualization
-```
+## STEP 6: Export & Verify
 
-## File Organization
+**Read:** `references/EXPORT_STANDARD.md`
 
-Save all plots to your analysis folder using the `output_dir` variable from `main.R`:
+- Save both .pdf and .png
+- Use `file.path(output_dir, ...)` for all ggsave() calls
+- Apply default width/height unless user requests otherwise
+- Verify both files exist in output_dir/
 
-```
-analysis/YOUR_ANALYSIS/
-└── output/
-    ├── posterior_distributions.png
-    ├── trace_plots.png
-    ├── effect_plot_condition.png
-    ├── behavioral_choices.png
-    └── parameter_recovery.png
-```
+---
 
-**Path Construction in Code Scripts:**
-```r
-# In your plotting script (sourced from main.R):
-output_dir <- file.path(project_root, "analysis", "YOUR_ANALYSIS", "output")
-ggsave(file.path(output_dir, "posterior_distributions.png"), plot = p, width = 10, height = 6, dpi = 300)
-```
+## What This Skill Does NOT Cover
 
-Update your `summary.md` to reference these figures.
+- **Folder paths** — See ASSUMPTIONS.md for calling contract
+- **Library loading** — Parent script must load libraries before sourcing plot code
+- **Data preparation** — Assume data is ready and in scope
+- **Directory creation** — Never create output_dir yourself; it must exist (created by shaharlab_project_folder_scaffolding)
+
+---
+
+## Quick Reference
+
+| Task | Read This |
+|------|-----------|
+| How do I plot a posterior? | `references/plot-posterior/instructions.md` |
+| How do I plot a scatter? | `references/plot-scatter/instructions.md` |
+| What colors should I use? | `references/COLOR_STANDARD.md` |
+| How do I tag multi-panel figures? | `references/PANEL_TAGGING_STANDARD.md` |
+| What are the export defaults? | `references/EXPORT_STANDARD.md` |
+| What must be true in my parent script? | `ASSUMPTIONS.md` |
+| What are the non-negotiable rules? | `CONFIG.md` |
+| Which plot type should I use? | `references/PLOT_TYPES.md` |
+
+---
+
+## Example Workflow: Plot Multiple Posteriors
+
+1. User: "Plot the posteriors for Group A and Group B side-by-side"
+2. Agent reads SKILL.md: "posterior plot, but TWO distributions → need colors"
+3. Agent reads ASSUMPTIONS.md: ✓ Verify calling context
+4. Agent reads `references/plot-posterior/instructions.md`: "Multiple posteriors rule: use colors, alpha = 0.50, legend required"
+5. Agent reads `references/COLOR_STANDARD.md`: Choose Okabe-Ito palette
+6. Agent reads `references/EXPORT_STANDARD.md`: "Both PDF and PNG, width = 10, height = 8, dpi = 300"
+7. Agent writes code using example.R as template + color rules
+8. Agent exports: `ggsave(..., .pdf)` and `ggsave(..., .png)`
+9. Agent verifies both files exist in output_dir/
+
+Done.
