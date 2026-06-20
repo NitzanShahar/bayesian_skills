@@ -32,7 +32,7 @@ When tasked with scaffolding, you must execute these steps in order:
 Create the new analysis folder inside the analysis/ directory using this exact structure:
 
 ```text
-analysis/[analysis_name]/
+analysis/<folder_name>/
 ├── code/        (Unnumbered R scripts)
 ├── artifacts/   (Fitted models, RDS files, data frames)
 ├── output/      (Visual plots, graphs, and tables)
@@ -47,4 +47,4 @@ analysis/[analysis_name]/
 **Parameterize & Interview:**
 * Ask the user for the specific regression formula (e.g., y ~ x + (1|subject)) or the specific model name.
 * Use this information to update the headers inside the newly created main.R and summary.md files.
-* **Important:** Replace `[analysis_name]` in the template paths with the actual analysis folder name so that `file.path()` constructions are correct.
+* **Important:** Replace the `<folder_name>` placeholder in the template paths with the actual analysis folder name so that `file.path()` constructions are correct.

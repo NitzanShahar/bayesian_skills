@@ -2,25 +2,28 @@ rm(list = ls())
 
 #### SETUP ####
 
+library(here)
 library(tidyverse)
 library(brms)
 library(bayesplot)
 library(posterior)
 library(ggdist)
 
-# Build all paths from analysis folder using getwd()
-# When setwd() is called from analysis/[analysis_name]/, getwd() is the analysis folder root
-# This ensures portability: colleagues can run the script from any machine
-project_root  <- getwd()
-code_dir      <- file.path(project_root, "code")
-artifacts_dir <- file.path(project_root, "artifacts")
-output_dir    <- file.path(project_root, "output")
+# here::here() anchors to the .Rproj root regardless of the working directory,
+# so paths resolve identically on any machine without setwd() gymnastics.
+project_root  <- here::here()
+code_dir      <- file.path(project_root, "analysis", "<folder_name>", "code")
+artifacts_dir <- file.path(project_root, "analysis", "<folder_name>", "artifacts")
+output_dir    <- file.path(project_root, "analysis", "<folder_name>", "output")
 
 
 
 #### EXECUTE PIPELINE ####
 
 # 1. Data Preparation
+# Read clean data from the top-level data dir. Per the Artifacts Rule, never
+# copy data into this analysis folder.
+# df <- readr::read_csv(file.path(project_root, "data", "data_filtered", "your_file.csv"))
 # source(file.path(code_dir, "prep_data.R"))
 
 # 2. Model Fitting (Saves to artifacts/)
@@ -30,4 +33,5 @@ output_dir    <- file.path(project_root, "output")
 # source(file.path(code_dir, "check_ppc.R"))
 
 # 4. Plotting (Saves to output/)
+# Posterior plots must use the /plot-posterior skill (shaharlab_plotting), not raw ggplot.
 # source(file.path(code_dir, "plot_posteriors.R"))
