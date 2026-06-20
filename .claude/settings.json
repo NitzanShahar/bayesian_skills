@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(/.claude/skills/shaharlab_project_folder_scaffolding/**)",
+      "Edit(/.claude/skills/shaharlab-bayesian-regression/**)",
+      "Bash(mkdir -p \"d:\\\\OneDrive - Tel-Aviv University\\\\github\\\\bayesian_skills\\\\analysis\\\\anxiety_testscore_association\\\\code\" \"d:\\\\OneDrive - Tel-Aviv University\\\\github\\\\bayesian_skills\\\\analysis\\\\anxiety_testscore_association\\\\artifacts\" \"d:\\\\OneDrive - Tel-Aviv University\\\\github\\\\bayesian_skills\\\\analysis\\\\anxiety_testscore_association\\\\output\")",
+      "Edit(/.claude/skills/shaharlab_plotting/**)",
+      "Bash(mkdir -p \"d:\\\\OneDrive - Tel-Aviv University\\\\github\\\\bayesian_skills\\\\analysis\\\\anxiety_exam_bayesian_regression\\\\code\" \"d:\\\\OneDrive - Tel-Aviv University\\\\github\\\\bayesian_skills\\\\analysis\\\\anxiety_exam_bayesian_regression\\\\artifacts\" \"d:\\\\OneDrive - Tel-Aviv University\\\\github\\\\bayesian_skills\\\\analysis\\\\anxiety_exam_bayesian_regression\\\\output\")"
+    ],
+    "additionalDirectories": [
+      "d:\\OneDrive - Tel-Aviv University\\github\\bayesian_skills\\analysis\\anxiety_testscore_association",
+      "d:\\OneDrive - Tel-Aviv University\\github\\bayesian_skills\\analysis\\anxiety_exam_bayesian_regression"
+    ]
+  }
+}
